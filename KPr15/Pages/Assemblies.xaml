@@ -1,0 +1,92 @@
+<Page x:Class="KPr15.Assemblies"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:KPr15"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Assemblies">
+
+    <StackPanel Orientation="Vertical">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Автор:" Width="69"/>
+            <TextBox x:Name="tb_author" MinWidth="100" Width="166"/>
+            <TextBlock Text="Название:"/>
+            <TextBox x:Name="tb_name" MinWidth="100" Width="140" />
+            <Button Content="Создать новую" Click="Button_Click_1" Width="132"/>
+            <TextBlock Text="Для редактирования используйте двойной ПКМ по элементу"/>
+        </StackPanel>
+        <DataGrid x:Name="assemblies_list" 
+          AutoGenerateColumns="False" 
+          SelectionMode="Single" 
+          IsReadOnly="True" 
+          MouseDoubleClick="assemblies_list_MouseDoubleClick" 
+          SelectionChanged="assemblies_list_SelectionChanged" 
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch"
+          MinHeight="200"
+          RowHeight="40" 
+          ColumnHeaderHeight="45">
+
+            <DataGrid.Resources>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                
+                <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Автор" Binding="{Binding author}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTemplateColumn Header="Состав сборки" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ComponentList}" 
+                                       TextWrapping="Wrap" 
+                                       VerticalAlignment="Center" 
+                                       HorizontalAlignment="Center" 
+                                       FontSize="12" 
+                                       FontStyle="Italic" 
+                                       Foreground="DarkBlue" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Стоимость" Binding="{Binding cost}" Width="150">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="Foreground" Value="DarkGreen" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="BtnDelete" 
+                Content="Удалить" 
+                Click="BtnDelete_Click" 
+                HorizontalAlignment="Right" 
+                Margin="10" 
+                Width="100" />
+    </StackPanel>
+</Page>
+                

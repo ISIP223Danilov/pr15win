@@ -1,0 +1,40 @@
+<Page x:Class="KPr15.Assembly"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:KPr15"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Assembly">
+
+    <StackPanel Orientation="Vertical">
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Назад" Click="Button_Click" Width="136" />
+            <ComboBox x:Name="cb_part_type" MinWidth="100" SelectionChanged="cb_part_type_SelectionChanged" ItemsSource="{Binding}" Width="238">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=name, Converter={x:Static local:NamesConverter.instance}}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Для добавления/удаления используйте двойной клик по компоненту"/>
+                <TextBlock x:Name="tb_current_ass" TextWrapping="Wrap" Height="36" />
+            </StackPanel>
+        </StackPanel>
+        <DataGrid x:Name="parts_list" SelectionMode="Single" IsReadOnly="True" AutoGeneratingColumn="parts_list_AutoGeneratingColumn" MouseDoubleClick="parts_list_MouseDoubleClick" SelectionChanged="parts_list_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="basepart-image" Width="SizeToCells">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding basepart-image}" 
+                               Width="20" Height="20" 
+                               Margin="5"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</Page>
